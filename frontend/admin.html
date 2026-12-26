@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEATWISE | Admin Dashboard</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <a href="/admin" class="brand">
+            SEAT<span>WISE</span>
+        </a>
+
+        <p class="sidebar-caption">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="#students" class="nav-link">
+                <span>♙</span> Students
+            </a>
+            <a href="#seating" class="nav-link">
+                <span>▦</span> Seating plan
+            </a>
+            <a href="#analytics" class="nav-link">
+                <span>◉</span> Analytics
+            </a>
+            <a href="#activity" class="nav-link">
+                <span>◷</span> Activity history
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="avatar">T</div>
+                <div>
+                    <strong>Teacher</strong>
+                    <small>Administrator</small>
+                </div>
+                <span class="online-dot"></span>
+            </div>
+
+            <button class="logout-button" id="sidebarLogout">
+                ↪ Sign out
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+                <div>
+                    <p class="topbar-label">SEATWISE WORKSPACE</p>
+                    <h2>Admin Dashboard</h2>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="live-date">
+                    <span class="online-dot"></span>
+                    <span id="currentDate">Loading date...</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" type="button" title="Toggle light/dark mode">
+                    ☀
+                </button>
+                <button class="top-logout" id="logoutBtn" type="button">Logout ↗</button>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="page-section" id="dashboard">
+
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="eyebrow">SMART SEATING. FAIR EXAMINATIONS.</span>
+                    <h1>Welcome back, <span>Teacher!</span></h1>
+                    <p>Manage your examination seating with intelligence and confidence.</p>
+                    <a href="#seating" class="welcome-link">Explore seating plan →</a>
+                </div>
+                <div class="welcome-art" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit-center">✦</div>
+                    <span class="orbit-star star-one">✧</span>
+                    <span class="orbit-star star-two">✦</span>
+                </div>
+            </div>
+
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <article class="stat-card cyan-card">
+                    <div class="stat-top">
+                        <span>Total Students</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Registered students</p>
+                    <div class="stat-line"></div>
+                </article>
+
+                <article class="stat-card purple-card">
+                    <div class="stat-top">
+                        <span>Assigned Students</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <h2 id="assignedStudents">0</h2>
+                    <p>Seats successfully assigned</p>
+                    <div class="stat-line"></div>
+                </article>
+
+                <article class="stat-card pink-card">
+                    <div class="stat-top">
+                        <span>Available Seats</span>
+                        <span class="stat-icon">▦</span>
+                    </div>
+                    <h2 id="availableSeats">0</h2>
+                    <p>Vacant classroom seats</p>
+                    <div class="stat-line"></div>
+                </article>
+
+                <article class="stat-card green-card">
+                    <div class="stat-top">
+                        <span>Classrooms</span>
+                        <span class="stat-icon">⌂</span>
+                    </div>
+                    <h2 id="classroomCount">0</h2>
+                    <p>Available examination rooms</p>
+                    <div class="stat-line"></div>
+                </article>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">QUICK ACCESS</span>
+                    <h2>Manage your examination</h2>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+                <button class="quick-card quick-cyan" type="button" onclick="document.getElementById('students').scrollIntoView({behavior:'smooth'})">
+                    <span class="quick-icon">＋</span>
+                    <strong>Add students</strong>
+                    <small>Register or update students</small>
+                </button>
+
+                <button class="quick-card quick-purple" type="button" onclick="document.getElementById('generateBtn').click()">
+                    <span class="quick-icon">✦</span>
+                    <strong>Generate seating</strong>
+                    <small>Create a conflict-free plan</small>
+                </button>
+
+                <button class="quick-card quick-pink" type="button" onclick="document.getElementById('analytics').scrollIntoView({behavior:'smooth'})">
+                    <span class="quick-icon">◉</span>
+                    <strong>View analytics</strong>
+                    <small>Explore seating statistics</small>
+                </button>
+
+                <button class="quick-card quick-green" type="button" onclick="document.getElementById('printBtn').click()">
+                    <span class="quick-icon">▤</span>
+                    <strong>Print report</strong>
+                    <small>Print the seating arrangement</small>
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT MANAGEMENT -->
+        <section class="page-section" id="students">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STUDENT DATABASE</span>
+                    <h2>Student management</h2>
+                    <p>Add, edit, search and manage examination students.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Student details</h3>
+                        <p>Maintain your examination student list.</p>
+                    </div>
+                    <span class="card-tag">STUDENT RECORDS</span>
+                </div>
+
+                <form id="studentForm" class="student-form">
+                    <input type="hidden" id="oldRoll">
+
+                    <div class="form-field">
+                        <label for="rollNumber">Roll number</label>
+                        <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Enter subject" required>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-button" id="saveStudentBtn">
+                            ＋ Add student
+                        </button>
+                        <button type="button" class="secondary-button hidden" id="cancelEditBtn">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-card table-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Registered students</h3>
+                        <p id="studentCountLabel">All registered students</p>
+                    </div>
+                    <div class="table-tools">
+                        <input type="search" id="studentSearch" placeholder="Search roll number...">
+                        <select id="subjectFilter">
+                            <option value="">All subjects</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ROLL NUMBER</th>
+                                <th>SUBJECT</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SEATING MANAGEMENT -->
+        <section class="page-section" id="seating">
+
+            <div class="section-heading seating-heading">
+                <div>
+                    <span class="eyebrow">EXAMINATION LAYOUT</span>
+                    <h2>Interactive seating plan</h2>
+                    <p>Select any seat to prepare a manual seating change.</p>
+                </div>
+
+                <div class="heading-actions">
+                    <button class="secondary-button" id="refreshBtn" type="button">↻ Refresh</button>
+                    <button class="primary-button" id="generateBtn" type="button">✦ Generate seating</button>
+                    <button class="secondary-button" id="printBtn" type="button">▤ Print report</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="legend">
+                    <span><i class="legend-dot occupied"></i> Occupied</span>
+                    <span><i class="legend-dot vacant"></i> Vacant</span>
+                    <span><i class="legend-dot selected"></i> Selected</span>
+                </div>
+
+                <div class="seating-layout" id="seatingLayout">
+                    <div class="empty-cell">Loading seating plan...</div>
+                </div>
+            </div>
+
+
+            <!-- MANUAL MOVE -->
+            <div class="content-card move-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">MANUAL CONTROL</span>
+                        <h3>Move a student</h3>
+                        <p>Choose a student and destination seat. Clicking a seat above can fill in the destination.</p>
+                    </div>
+                    <span class="move-icon">⇄</span>
+                </div>
+
+                <form id="moveForm" class="move-form">
+
+                    <div class="form-field">
+                        <label for="moveRoll">Student</label>
+                        <select id="moveRoll" required>
+                            <option value="">Select student</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="moveRoom">Classroom</label>
+                        <select id="moveRoom" required>
+                            <option value="">Select classroom</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="moveBench">Bench number</label>
+                        <input type="number" id="moveBench" min="1" placeholder="e.g. 2" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="moveSeat">Seat number</label>
+                        <input type="number" id="moveSeat" min="1" placeholder="e.g. 1" required>
+                    </div>
+
+                    <button type="submit" class="primary-button move-submit">
+                        ⇄ Update seating
+                    </button>
+                </form>
+            </div>
+
+
+            <!-- UNASSIGNED -->
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Unassigned students</h3>
+                        <p>Students who could not be assigned a seat.</p>
+                    </div>
+                    <span class="card-tag">ATTENTION</span>
+                </div>
+                <div class="unassigned-list" id="unassignedList">
+                    Loading...
+                </div>
+            </div>
+
+
+            <!-- FULL ASSIGNMENT TABLE -->
+            <div class="content-card table-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Room-wise assignment report</h3>
+                        <p>Complete student seating positions.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ROLL NUMBER</th>
+                                <th>SUBJECT</th>
+                                <th>CLASSROOM</th>
+                                <th>BENCH</th>
+                                <th>SEAT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="seatingTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="page-section" id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PERFORMANCE OVERVIEW</span>
+                    <h2>Seating analytics</h2>
+                    <p>Understand classroom occupancy and student allocation.</p>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="content-card occupancy-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Seat occupancy</h3>
+                            <p>Overall classroom utilization</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-wrap">
+                        <div class="donut-chart" id="occupancyDonut">
+                            <div class="donut-center">
+                                <strong id="occupancyPercent">0%</strong>
+                                <small>Occupied</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-legend">
+                        <span><i class="legend-dot occupied"></i> Occupied seats <b id="analyticsAssigned">0</b></span>
+                        <span><i class="legend-dot vacant"></i> Vacant seats <b id="analyticsVacant">0</b></span>
+                    </div>
+                </div>
+
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Allocation summary</h3>
+                            <p>Student assignment progress</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div><span>Assigned students</span><b id="assignedPercentText">0%</b></div>
+                        <div class="progress-track"><div class="progress-fill cyan-fill" id="assignedProgress"></div></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div><span>Unassigned students</span><b id="unassignedPercentText">0%</b></div>
+                        <div class="progress-track"><div class="progress-fill pink-fill" id="unassignedProgress"></div></div>
+                    </div>
+
+                    <div class="analytics-summary">
+                        <div><small>Total students</small><strong id="analyticsTotal">0</strong></div>
+                        <div><small>Classrooms</small><strong id="analyticsRooms">0</strong></div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Classroom occupancy</h3>
+                        <p>Seat utilization in each examination room.</p>
+                    </div>
+                </div>
+                <div id="roomAnalytics" class="room-analytics"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITY HISTORY -->
+        <section class="page-section" id="activity">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RECENT OPERATIONS</span>
+                    <h2>Activity history</h2>
+                    <p>Track recent changes made in this browser.</p>
+                </div>
+
+                <button class="secondary-button" id="clearActivityBtn" type="button">
+                    Clear history
+                </button>
+            </div>
+
+            <div class="content-card">
+                <div class="activity-list" id="activityList">
+                    <div class="empty-cell">No recent activity.</div>
+                </div>
+                <p class="activity-note">Activity history is stored locally in this browser.</p>
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <span>SEATWISE</span> · Smart Seating. Fair Examinations.
+            <span class="footer-right">Admin workspace</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>Teacher Admin Panel</h1>
+        <p>Exam Seat & Bench Conflict Optimizer</p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <h2>Dashboard Overview</h2>
+            <p>Manage students and generate conflict-free seating arrangements.</p>
+        </div>
+        <button id="generateBtn" class="primary-btn">Generate Seating</button>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>Total Students</span>
+            <strong id="totalStudents">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Assigned Students</span>
+            <strong id="assignedStudents">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Available Seats</span>
+            <strong id="availableSeats">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Classrooms</span>
+            <strong id="classroomCount">0</strong>
+        </div>
+    </section>
+
+    <p id="message" class="message"></p>
+
+    <section class="panel">
+        <h2>Student Management</h2>
+
+        <form id="studentForm" class="student-form">
+            <input type="hidden" id="oldRoll">
+
+            <div>
+                <label for="rollNumber">Roll Number</label>
+                <input id="rollNumber" type="text"
+                       placeholder="Enter roll number" required>
+            </div>
+
+            <div>
+                <label for="subject">Subject</label>
+                <input id="subject" type="text"
+                       placeholder="Enter subject" required>
+            </div>
+
+            <button type="submit" id="saveStudentBtn" class="primary-btn">
+                Add Student
+            </button>
+            <button type="button" id="cancelEditBtn" class="secondary-btn"
+                    hidden>Cancel</button>
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Subject</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable">
+                    <tr><td colspan="3">Loading students...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Manual Seating Management</h2>
+        <p class="hint">Choose a student and an available destination seat.</p>
+
+        <form id="moveForm" class="move-form">
+            <div>
+                <label for="moveRoll">Student</label>
+                <select id="moveRoll" required>
+                    <option value="">Select student</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="moveRoom">Classroom</label>
+                <select id="moveRoom" required>
+                    <option value="">Select classroom</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="moveBench">Bench number</label>
+                <input id="moveBench" type="number" min="1" value="1" required>
+            </div>
+
+            <div>
+                <label for="moveSeat">Seat number</label>
+                <input id="moveSeat" type="number" min="1" value="1" required>
+            </div>
+
+            <button type="submit" class="primary-btn">Save Seat Change</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <h2>Classroom Seating Layout</h2>
+                <p class="hint">Green indicates an occupied seat; grey indicates an empty seat.</p>
+            </div>
+            <button id="printBtn" class="secondary-btn">Print Seating Chart</button>
+        </div>
+        <div id="seatingLayout">
+            <p>Loading seating arrangement...</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Student Seating Details</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Subject</th>
+                        <th>Room</th>
+                        <th>Bench</th>
+                        <th>Seat</th>
+                    </tr>
+                </thead>
+                <tbody id="seatingTable">
+                    <tr><td colspan="5">Loading seating...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Unassigned Students</h2>
+        <div id="unassignedList">No data available.</div>
+    </section>
+
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>

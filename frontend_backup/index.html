@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Seat Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Exam Seat Optimizer</h1>
+            <p>Smart Examination Seating Management System</p>
+        </div>
+        <span class="status">● System Online</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Manage students and generate conflict-free seating arrangements.</p>
+            </div>
+            <button id="generateBtn">Generate Seating</button>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Assigned Students</h3>
+                <p id="assignedStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Seats</h3>
+                <p id="availableSeats">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Classrooms</h3>
+                <p id="totalRooms">0</p>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h2>Classroom Seating Layout</h2>
+            <div id="result">
+                <p class="empty">Click Generate Seating to view the arrangement.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Student Details</h2>
+
+            <input
+                type="text"
+                id="searchStudent"
+                placeholder="Search by roll number or subject..."
+            >
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll Number</th>
+                            <th>Subject</th>
+                            <th>Room</th>
+                            <th>Bench</th>
+                            <th>Seat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <tr>
+                            <td colspan="5">No students loaded yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Unassigned Students</h2>
+            <div id="unassigned">
+                No data available.
+            </div>
+        </section>
+
+        <div class="actions">
+            <button id="printBtn">Print Seating Chart</button>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

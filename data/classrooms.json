@@ -1,0 +1,15 @@
+
+{
+  "classrooms": [
+    {
+      "room": "Room 101",
+      "benches": 5,
+      "seats_per_bench": 2
+    },
+    {
+      "room": "Room 102",
+      "benches": 5,
+      "seats_per_bench": 2
+    }
+  ]
+}

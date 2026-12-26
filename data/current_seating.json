@@ -1,0 +1,72 @@
+{
+    "seating": [
+        {
+            "room": "Room 101",
+            "benches": 5,
+            "seats_per_bench": 2,
+            "seats": [
+                {
+                    "Roll_Number": "101",
+                    "Subject": "Mathematics"
+                },
+                {
+                    "Roll_Number": "102",
+                    "Subject": "Physics"
+                },
+                {
+                    "Roll_Number": "103",
+                    "Subject": "Chemistry"
+                },
+                {
+                    "Roll_Number": "104",
+                    "Subject": "Mathematics"
+                },
+                {
+                    "Roll_Number": "105",
+                    "Subject": "Physics"
+                },
+                {
+                    "Roll_Number": "106",
+                    "Subject": "Chemistry"
+                },
+                {
+                    "Roll_Number": "107",
+                    "Subject": "Mathematics"
+                },
+                {
+                    "Roll_Number": "108",
+                    "Subject": "Physics"
+                },
+                {
+                    "Roll_Number": "109",
+                    "Subject": "Chemistry"
+                },
+                {
+                    "Roll_Number": "110",
+                    "Subject": "Mathematics"
+                }
+            ]
+        },
+        {
+            "room": "Room 102",
+            "benches": 5,
+            "seats_per_bench": 2,
+            "seats": [
+                {
+                    "Roll_Number": "112",
+                    "Subject": "Mathematics"
+                },
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            ]
+        }
+    ],
+    "unassigned": []
+}

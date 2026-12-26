@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEATWISE | Teacher Login</title>
+    <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+
+<main class="login-shell">
+
+    <section class="login-showcase">
+
+        <div class="brand-text">SEAT<span>WISE</span></div>
+
+        <div class="showcase-copy">
+            <p class="eyebrow">EXAM MANAGEMENT, REIMAGINED</p>
+
+            <h1>
+                Every seat.<br>
+                <span>In the right place.</span>
+            </h1>
+
+            <p class="description">
+                Plan smarter examinations with clear,
+                conflict-aware seating arrangements.
+            </p>
+
+            <div class="glow-circle">SW</div>
+
+            <div class="feature-pills">
+                <span>✦ Smart allocation</span>
+                <span>⌁ Conflict checks</span>
+                <span>▦ Easy management</span>
+            </div>
+        </div>
+
+        <p class="footer-text">
+            SMART SEATING. FAIR EXAMINATIONS.
+        </p>
+
+    </section>
+
+    <section class="login-panel">
+
+        <div class="login-card">
+
+            <p class="brand-text mobile-brand-text">
+                SEAT<span>WISE</span>
+            </p>
+
+            <p class="eyebrow">TEACHER PORTAL</p>
+
+            <h2>Welcome back</h2>
+
+            <p class="muted">
+                Sign in to manage students and exam seating.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                    >SHOW</button>
+
+                </div>
+
+                <p id="loginError" class="error-message"></p>
+
+                <button type="submit" class="login-button">
+                    <span>Sign in to dashboard</span>
+                    <b>↗</b>
+                </button>
+
+            </form>
+
+            <p class="login-note">
+                <span class="status-dot"></span>
+                Secure teacher access
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/login.js"></script>
+
+</body>
+</html>
